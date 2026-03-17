@@ -6,12 +6,43 @@
 
 int binary_search(int *v, int len, int dest)
 {
-	int start = 0;
-	int end = len - 1;
-	int middle;
+	int left = 0;
+	int right = len - 1;
+	int mid;
 
-	/**
-	 * TODO: Implement binary search
-	 */
+	start:
+	mid = left + (right - left) / 2;
+	if(left <= right) goto compare;
+	if( left > right) goto inexistent;
+
+	compare:
+	if(v[mid] == dest)
+	{
+		goto finish;
+	}
+	if(v[mid] > dest)
+	{
+		goto mare;
+	}
+	if(v[mid] < dest)
+	{
+		
+		goto mic;
+	}
+	mare:
+	right = mid - 1;
+	goto start;
+
+	mic:
+	left = mid + 1;
+	goto start;
+
+
+	finish:
+	return mid;
+
+	inexistent:
 	return -1;
+
+	
 }
